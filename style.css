@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f0f0f;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.painel {
+  background: #171717;
+  padding: 28px;
+  overflow-y: auto;
+  height: 100vh;
+  border-right: 1px solid #2b2b2b;
+}
+
+.painel h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.painel strong {
+  display: block;
+  color: #ffdf29;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 16px;
+}
+
+textarea {
+  height: 130px;
+  resize: vertical;
+  font-family: monospace;
+}
+
+button {
+  margin-top: 18px;
+  background: #ffcc00;
+  color: #0033a0;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px;
+  overflow: auto;
+  height: 100vh;
+  background: #0d0d0d;
+}
+
+.canvas-container {
+  box-shadow: 0 0 35px rgba(0,0,0,.7);
+  transform: scale(0.45);
+  transform-origin: top center;
+}
+
+.biblioteca-box {
+  margin-top: 25px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #202020;
+  border: 1px solid #333;
+}
+
+.biblioteca-box h3 {
+  margin-top: 0;
+  color: #ffdf29;
+  font-size: 18px;
+}
+
+.cat-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  background: #2a2a2a;
+  color: white;
+  border: 1px solid #444;
+  transition: 0.2s;
+}
+
+.cat-btn:hover {
+  background: #3a3a3a;
+}
+
+.btn-download {
+  background: #ffdf29;
+  color: #111;
+  font-weight: 900;
+}
+
+.miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.miniaturas img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  cursor: pointer;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 5px;
+  transition: .2s;
+}
+
+.miniaturas img:hover {
+  transform: scale(1.08);
+  border-color: #ffdf29;
+}
+
+.obj-controls {
+  margin-top: 15px;
+  display: grid;
+  gap: 8px;
+}
+
+.obj-controls button {
+  background: #333;
+  color: white;
+  border: 1px solid #444;
+}
+
+@media (max-width: 800px) {
+  body {
+    overflow: auto;
+  }
+
+  .app {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .painel {
+    order: 1;
+    height: auto;
+    padding: 18px;
+  }
+
+  .preview {
+    order: 2;
+    height: auto;
+    min-height: 720px;
+    padding: 16px;
+  }
+
+  .canvas-container {
+    transform: scale(0.33);
+  }
+
+  .painel h1 {
+    font-size: 26px;
+  }
+
+  .biblioteca-box {
+    margin-bottom: 25px;
+  }
+}

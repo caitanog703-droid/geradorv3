@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Artes Lotérica</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="app">
+  <section class="painel">
+    <h1>Gerador de Artes</h1>
+    <strong>Boa Sorte Loterias 🍀</strong>
+
+    <label>Loteria</label>
+    <select id="loteria">
+      <option value="mega">Mega-Sena</option>
+      <option value="quina">Quina</option>
+      <option value="lotofacil">Lotofácil</option>
+      <option value="milionaria">+Milionária</option>
+    </select>
+
+    <label>Modelo da arte</label>
+    <select id="templateArte">
+      <option value="1">Modelo 1</option>
+      <option value="2">Modelo 2</option>
+      <option value="3">Modelo 3</option>
+      <option value="4">Modelo 4</option>
+    </select>
+
+    <label>Nome da lotérica</label>
+    <input id="nomeLoterica" value="BOA SORTE LOTERIAS" />
+
+    <label>Prêmio</label>
+    <input id="premio" value="36" />
+
+    <label>Texto do prêmio</label>
+    <input id="textoPremio" value="MILHÕES" />
+
+    <label>Concurso</label>
+    <input id="concurso" value="2895" />
+
+    <label>Data do sorteio</label>
+    <input id="dataSorteio" value="18/06/2026" />
+
+    <label>Quantidade de cotas</label>
+    <input id="cotas" value="18 COTAS" />
+
+    <label>Valor</label>
+    <input id="valor" value="R$ 94,50" />
+
+    <label>Números do bolão</label>
+    <textarea id="numeros">12 29 33 42
+44 49 50 58
+59 60</textarea>
+
+    <label>Adicionar PNG</label>
+    <input type="file" id="imagemUpload" accept="image/*" />
+
+    <button class="btn-download" onclick="baixarPNG()">Baixar PNG</button>
+
+    <div class="biblioteca-box">
+      <h3>📦 Biblioteca</h3>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('personagens')">👨 Personagens</button>
+      <div id="miniaturas-personagens" class="miniaturas"></div>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('carros')">🚗 Carros</button>
+      <div id="miniaturas-carros" class="miniaturas"></div>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('casas')">🏠 Casas</button>
+      <div id="miniaturas-casas" class="miniaturas"></div>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('avioes')">✈ Aviões</button>
+      <div id="miniaturas-avioes" class="miniaturas"></div>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('iates')">🛥 Iates</button>
+      <div id="miniaturas-iates" class="miniaturas"></div>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('dinheiro')">💰 Dinheiro</button>
+      <div id="miniaturas-dinheiro" class="miniaturas"></div>
+
+      <button type="button" class="cat-btn" onclick="carregarCategoria('ouro')">🥇 Ouro</button>
+      <div id="miniaturas-ouro" class="miniaturas"></div>
+
+      <div class="obj-controls">
+        <button type="button" onclick="inverterObjeto()">🔄 Inverter</button>
+        <button type="button" onclick="trazerFrente()">⬆ Frente</button>
+        <button type="button" onclick="enviarTras()">⬇ Trás</button>
+        <button type="button" onclick="apagarImagem()">🗑 Excluir</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview">
+    <canvas id="arte"></canvas>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
